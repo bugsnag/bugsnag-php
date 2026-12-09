@@ -874,7 +874,12 @@ class Report implements FeatureDataStore
                 return $this->enumToString($obj);
             }
 
-            return $this->cleanupObj(json_decode(json_encode($obj), true), $isMetaData);
+            // substitute invalid UTF-8 (PHP 7.2+) so one bad string doesn't
+            // make json_encode fail and drop the whole object, which would
+            // be inconsistent with how strings in arrays are handled above
+            $flags = version_compare(PHP_VERSION, '7.2', '>=') ? JSON_INVALID_UTF8_SUBSTITUTE : 0;
+
+            return $this->cleanupObj(json_decode(json_encode($obj, $flags), true), $isMetaData);
         }
 
         return $obj;
