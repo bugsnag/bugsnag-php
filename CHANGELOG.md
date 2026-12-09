@@ -6,7 +6,7 @@ Changelog
 ### Fixes
 
 * Keep objects in metadata and user data that contain invalid UTF-8 strings (PHP 7.2+) instead of dropping them from the report
-  [#NNN](https://github.com/bugsnag/bugsnag-php/pull/NNN)
+  [#705](https://github.com/bugsnag/bugsnag-php/pull/705)
 
 ## 3.32.0 (2026-11-18)
 
