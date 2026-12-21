@@ -70,16 +70,31 @@ class ReportTest extends TestCase
         $this->assertSame(['Testing' => ['globalArray' => 'hi']], $this->report->toArray()['metaData']);
     }
 
-    /**
-     * @requires PHP >= 7.2
-     */
     public function testMetaDataObjWithInvalidUtf8()
     {
+        if (version_compare(PHP_VERSION, '7.2', '<')) {
+            $this->markTestSkipped('JSON_INVALID_UTF8_SUBSTITUTE requires PHP 7.2+');
+        }
+
         $this->report->setMetaData(['Testing' => (object) ['name' => "caf\xE9", 'ok' => 1]]);
 
         $this->assertSame(
-            ['Testing' => ['name' => "caf\u{FFFD}", 'ok' => 1]],
+            ['Testing' => ['name' => "caf\xEF\xBF\xBD", 'ok' => 1]],
             $this->report->toArray()['metaData']
+        );
+    }
+
+    public function testUserObjWithInvalidUtf8()
+    {
+        if (version_compare(PHP_VERSION, '7.2', '<')) {
+            $this->markTestSkipped('JSON_INVALID_UTF8_SUBSTITUTE requires PHP 7.2+');
+        }
+
+        $this->report->setUser(['id' => 'abc', 'profile' => (object) ['name' => "caf\xE9", 'ok' => 1]]);
+
+        $this->assertSame(
+            ['id' => 'abc', 'profile' => ['name' => "caf\xEF\xBF\xBD", 'ok' => 1]],
+            $this->report->toArray()['user']
         );
     }
 
