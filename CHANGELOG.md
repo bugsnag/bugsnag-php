@@ -1,6 +1,13 @@
 Changelog
 =========
 
+## TBD
+
+### Fixes
+
+* Keep metadata and user data objects that contain invalid UTF-8 strings instead of dropping them
+  [#709](https://github.com/bugsnag/bugsnag-php/pull/709)
+
 ## 3.32.0 (2026-11-18)
 
 ### Fixes
